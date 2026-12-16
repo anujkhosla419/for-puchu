@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Puchu 🎀 | From Mogu</title>
+  <meta name="description" content="A special little corner of the internet made with love by Mogu for his Kohinoor, Puchu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Floating Animated Coquette Background Canvas -->
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Soft Lace Top Trim -->
+  <div class="lace-border-top" aria-hidden="true"></div>
+
+  <!-- ================= PASSCODE LOCK SCREEN ================= -->
+  <section id="lock-screen" class="lock-screen" aria-label="Secret Passcode Lock">
+    <div class="lock-card">
+      <div class="coquette-bow" aria-hidden="true">
+        <svg viewBox="0 0 120 68" class="bow-svg">
+          <path d="M58 34 C40 12, 10 8, 12 28 C14 45, 42 42, 58 34 Z" fill="#f7a8c4" stroke="#b76e79" stroke-width="2.2"/>
+          <path d="M62 34 C80 12, 110 8, 108 28 C106 45, 78 42, 62 34 Z" fill="#f7a8c4" stroke="#b76e79" stroke-width="2.2"/>
+          <path d="M55 37 C46 50, 34 60, 24 64 L36 62 L44 66 C50 56, 55 46, 58 38 Z" fill="#f294b6" stroke="#b76e79" stroke-width="2"/>
+          <path d="M65 37 C74 50, 86 60, 96 64 L84 62 L76 66 C70 56, 65 46, 62 38 Z" fill="#f294b6" stroke="#b76e79" stroke-width="2"/>
+          <ellipse cx="60" cy="34" rx="9" ry="8" fill="#fbc4d8" stroke="#b76e79" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <p class="lock-eyebrow">A Secret Little World</p>
+      <h1 class="lock-title">For My Puchu Only</h1>
+      <p class="lock-subtitle">Enter our special 4-digit passcode to open your surprise 🎀</p>
+
+      <div class="pin-display" id="pin-display" aria-label="Passcode digits">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="lock-hint">
+        <span class="hint-badge">Hint</span>
+        The day we became bf &amp; gf through online confession 💕
+      </p>
+
+      <p class="lock-error" id="lock-error" role="status" aria-live="polite"></p>
+
+      <div class="keypad" role="group" aria-label="Passcode keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" id="pin-clear" aria-label="Clear">Clear</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" id="pin-back" aria-label="Backspace">⌫</button>
+      </div>
+
+      <p class="lock-footer-note">Made with endless love by Mogu ♡</p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN WEBSITE ================= -->
+  <div id="main-site" class="main-site hidden">
+    <!-- Sticky Top Coquette Navbar -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-brand">🎀 Puchu &amp; Mogu</a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#gallery">Polaroids</a>
+          <a href="#letter">Love Letter</a>
+          <a href="#envelopes">Open When</a>
+          <a href="#surprises">Surprises</a>
+        </nav>
+        <button type="button" class="nav-song-btn" id="open-music-drawer" aria-expanded="false">
+          <span class="vinyl-dot"></span> Iris 🎵
+        </button>
+      </div>
+    </header>
+
+    <!-- Music Player Drawer / Card -->
+    <aside id="music-drawer" class="music-drawer hidden" aria-label="Song player for Iris">
+      <div class="music-drawer-header">
+        <div>
+          <span class="music-tag">Her Favorite Song 🎀</span>
+          <h3>Iris — Goo Goo Dolls</h3>
+        </div>
+        <button type="button" class="close-drawer-btn" id="close-music-drawer" aria-label="Close music player">✕</button>
+      </div>
+      <p class="music-lyric">“And I’d give up forever to touch you…”</p>
+      <div class="player-tabs" role="tablist">
+        <button type="button" class="player-tab active" data-source="youtube" role="tab" aria-selected="true">YouTube Full Song</button>
+        <button type="button" class="player-tab" data-source="spotify" role="tab" aria-selected="false">Spotify Player</button>
+      </div>
+      <div class="player-frame-wrap" id="player-youtube">
+        <iframe
+          id="yt-iframe"
+          src="https://www.youtube.com/embed/NdYWuo9OFAw?rel=0"
+          title="Goo Goo Dolls - Iris"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="player-frame-wrap hidden" id="player-spotify">
+        <iframe
+          src="https://open.spotify.com/embed/track/6Qyc6fS4DsZjB2mRW9DsQs?utm_source=generator"
+          title="Iris by Goo Goo Dolls on Spotify"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="player-external-links">
+        <a href="https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
+        <a href="https://www.youtube.com/watch?v=NdYWuo9OFAw" target="_blank" rel="noopener noreferrer">Open in YouTube ↗</a>
+      </div>
+    </aside>
+
+    <main>
+      <!-- ================= HERO SECTION ================= -->
+      <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <div class="ribbon-pill">
+              <span>🎀 Made just to make you smile</span>
+            </div>
+            <h1 class="hero-title">
+              Hello, My <span class="script-accent">Puchu</span>
+            </h1>
+            <p class="hero-nicknames">My Kohinoor • My Laaduuuu • The Cutest Girl in the World</p>
+            <p class="hero-desc">
+              I wanted to build a tiny, pretty little corner of the internet that belongs only to you—filled with your prettiest smiles, our favorite memories, your favorite song, and all the love in my heart.
+            </p>
+            <div class="hero-actions">
+              <a href="#letter" class="btn btn-primary">Read My Letter 💌</a>
+              <a href="#gallery" class="btn btn-secondary">See Our Polaroids 📸</a>
+              <button type="button" class="btn btn-ghost" id="hero-play-iris">Play “Iris” 🎵</button>
+            </div>
+            <div class="special-date-chip">
+              <span>✨ Special Day: <strong>24 · 07</strong> — Our Online Confession</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-polaroid-stack">
+              <div class="washi-tape tape-pink"></div>
+              <figure class="polaroid hero-polaroid">
+                <img src="images/photo-01.jpg" alt="Mogu and Puchu smiling together" />
+                <figcaption>My favorite view — you &amp; me 💕</figcaption>
+              </figure>
+              <div class="floating-sticker sticker-heart">💖</div>
+              <div class="floating-sticker sticker-bow">🎀</div>
+              <div class="floating-sticker sticker-sparkle">✨</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dainty Pearl Divider -->
+      <div class="pearl-divider" aria-hidden="true">
+        <span></span><span></span><span></span><span class="divider-bow">🎀</span><span></span><span></span><span></span>
+      </div>
+
+      <!-- ================= POLAROID GALLERY ================= -->
+      <section id="gallery" class="section gallery-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Every Picture Is My Favorite</span>
+            <h2 class="section-title">Our Cute Polaroid Wall</h2>
+            <p class="section-subtitle">Tap any Polaroid to see it up close ✨</p>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="Filter photos">
+            <button type="button" class="filter-btn active" data-filter="all">All Memories (13)</button>
+            <button type="button" class="filter-btn" data-filter="puchu">My Cutie Puchu</button>
+            <button type="button" class="filter-btn" data-filter="us">Us &amp; Sweet Moments</button>
+          </div>
+
+          <div class="polaroid-grid" id="polaroid-grid">
+            <!-- Polaroids rendered cleanly by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <div class="pearl-divider" aria-hidden="true">
+        <span></span><span></span><span></span><span class="divider-bow">💌</span><span></span><span></span><span></span>
+      </div>
+
+      <!-- ================= LOVE LETTER SECTION ================= -->
+      <section id="letter" class="section letter-section">
+        <div class="container">
+          <div class="letter-paper">
+            <div class="letter-bow" aria-hidden="true">🎀</div>
+            <div class="letter-header">
+              <span class="section-eyebrow">Straight From My Heart</span>
+              <h2 class="section-title">A Letter For My Kohinoor</h2>
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-salutation">My Dearest Puchu,</p>
+              <p>
+                I love you, my Puchu. All I want in this whole world is you, and only you. You are truly the bestest girl I have ever seen in my life—the prettiest one, the most beautiful one, and without a single doubt, the most cutest girl in the entire world.
+              </p>
+              <p>
+                Ever since our 24th of July online confession, every single day has felt softer, brighter, and happier just because you are in my life. Whenever you smile, it feels like the whole world pauses just to look at you.
+              </p>
+              <p>
+                You are my <strong>Kohinoor</strong>—so rare, so precious, and shining brighter than anyone else around me. Even the smallest moments with you—sharing earphones, stealing cute selfies, holding onto you, or seeing you glow in the golden sunlight—turn into memories I want to keep forever.
+              </p>
+              <p class="letter-highlight">
+                I loveeee youuuuuuuuuuuuuu, Laaduuuuuuuuuuuuuuuuuuuuu! 💖
+              </p>
+              <p>
+                No matter what, I’ll always be right here cheering for you, pampering you, teasing you just a little, and loving you more with every passing day.
+              </p>
+              <div class="letter-signoff">
+                <p>Forever &amp; always yours,</p>
+                <p class="signature">Mogu 🎀</p>
+              </div>
+            </div>
+
+            <div class="wax-seal" aria-hidden="true">M ♥ P</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pearl-divider" aria-hidden="true">
+        <span></span><span></span><span></span><span class="divider-bow">✉️</span><span></span><span></span><span></span>
+      </div>
+
+      <!-- ================= OPEN WHEN ENVELOPES ================= -->
+      <section id="envelopes" class="section envelopes-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Little Notes Kept Safe For You</span>
+            <h2 class="section-title">“Open When…” Envelopes</h2>
+            <p class="section-subtitle">Whenever you need a reminder of how loved you are, tap an envelope 🎀</p>
+          </div>
+
+          <div class="envelopes-grid" id="envelopes-grid">
+            <!-- Rendered by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <div class="pearl-divider" aria-hidden="true">
+        <span></span><span></span><span></span><span class="divider-bow">✨</span><span></span><span></span><span></span>
+      </div>
+
+      <!-- ================= INTERACTIVE SURPRISES ================= -->
+      <section id="surprises" class="section surprises-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Play &amp; Smile</span>
+            <h2 class="section-title">Cute Little Surprises</h2>
+            <p class="section-subtitle">Made to get that cute little smile out of you 💕</p>
+          </div>
+
+          <div class="surprises-grid">
+            <!-- Card 1: Love Meter & Compliment Generator -->
+            <div class="surprise-card">
+              <div class="card-ribbon">💖 Love-O-Meter</div>
+              <h3>How Much Does Mogu Love Puchu?</h3>
+              <p class="surprise-desc">Tap the button below to measure it scientifically (spoiler: it might break the meter).</p>
+
+              <div class="meter-track" aria-label="Love meter progress">
+                <div class="meter-fill" id="meter-fill"></div>
+              </div>
+              <p class="meter-label" id="meter-label">0% — Ready to measure!</p>
+
+              <div class="compliment-box" id="compliment-box">
+                Tap below for a sweet truth about you 🎀
+              </div>
+
+              <button type="button" class="btn btn-primary full-width" id="measure-love-btn">
+                Tap to Measure Love 💖
+              </button>
+            </div>
+
+            <!-- Card 2: Playful "Forever Mine?" Question -->
+            <div class="surprise-card">
+              <div class="card-ribbon">🎀 Cute Question</div>
+              <h3>Will You Always Be Mogu’s Laaduuuu?</h3>
+              <p class="surprise-desc" id="question-status">Go ahead, try pressing “No” if you dare 😌</p>
+
+              <div class="playful-arena" id="playful-arena">
+                <button type="button" class="btn btn-primary yes-btn" id="yes-forever-btn">
+                  Yes, Forever! 💕
+                </button>
+                <button type="button" class="btn btn-secondary no-btn" id="no-dodge-btn">
+                  No 🙈
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Catch the Hearts Mini-Game -->
+            <div class="surprise-card surprise-card-wide">
+              <div class="card-ribbon">🎮 Mini Game</div>
+              <h3>Catch 10 Hearts For a Secret Prize!</h3>
+              <p class="surprise-desc">Tap the floating pink hearts inside the box before the 15-second timer runs out!</p>
+
+              <div class="game-hud">
+                <span>Hearts Caught: <strong id="game-score">0</strong> / 10</span>
+                <span>Time Left: <strong id="game-timer">15s</strong></span>
+              </div>
+
+              <div class="heart-game-box" id="heart-game-box">
+                <div class="game-overlay" id="game-overlay">
+                  <p id="game-message">Ready to catch some love, Puchu? 🎀</p>
+                  <button type="button" class="btn btn-primary" id="start-game-btn">Start Heart Game 💕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-title">Made with all my heart by <strong>Mogu</strong> for <strong>Puchu</strong> 🎀</p>
+        <p class="footer-sub">Remember: 24/07 • You are my Kohinoor forever 💎</p>
+        <button type="button" class="lock-again-btn" id="lock-again-btn">Lock Page Again 🔒</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <div class="modal-content lightbox-card">
+      <button type="button" class="modal-close" data-close="lightbox" aria-label="Close photo">✕</button>
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+      </figure>
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- ================= ENVELOPE NOTE MODAL ================= -->
+  <div id="envelope-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Open When Letter">
+    <div class="modal-backdrop" data-close="envelope"></div>
+    <div class="modal-content envelope-letter-card">
+      <button type="button" class="modal-close" data-close="envelope" aria-label="Close note">✕</button>
+      <div class="envelope-modal-bow">🎀</div>
+      <span class="section-eyebrow" id="env-modal-tag">Open When…</span>
+      <h3 id="env-modal-title"></h3>
+      <p id="env-modal-body" class="env-modal-body"></p>
+      <p class="env-modal-sign">— Always yours, Mogu 💕</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
